@@ -62,4 +62,13 @@ Open http://localhost:5173 (use `localhost`, not `127.0.0.1`, because of the COR
 
 ## Known limitations
 
-- 121
+- 121 dishes only, and nutrition for fewer.
+- No login: all meals go into one shared history.
+- Only tested on web photos.
+- Not deployed; runs locally.
+
+## Credits
+
+- Food121 dataset (Food-101 and Indian food images) via Hugging Face: ItsNotRohit/Food121-224
+- Nutrition data: USDA FoodData Central
+- EfficientNet-B0 pretrained weights from torchvision
