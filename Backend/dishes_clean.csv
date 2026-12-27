@@ -1,0 +1,122 @@
+name,display_name,serving_description,calories_kcal,protein_g,source,matched_food,review
+apple_pie,Apple Pie,100 g,296,2.7,USDA FoodData Central (Survey (FNDDS)) FDC ID 2707995,"Pie, apple",CHECK
+baby_back_ribs,Baby Back Ribs,,,,,,
+baklava,Baklava,100 g,440,6.58,USDA FoodData Central (Survey (FNDDS)) FDC ID 2708044,Baklava,CHECK
+beef_carpaccio,Beef Carpaccio,,,,,,
+beef_tartare,Beef Tartare,100 g,216,17.45,USDA FoodData Central (Survey (FNDDS)) FDC ID 2706394,Steak tartare,CHECK
+beet_salad,Beet Salad,,,,,,
+beignets,Beignets,100 g,417,5.46,USDA FoodData Central (Survey (FNDDS)) FDC ID 2708071,Beignet,CHECK
+bibimbap,Bibimbap,100 g,76,5.5,USDA FoodData Central (Survey (FNDDS)) FDC ID 2708950,"Bibimbap, Korean",CHECK
+biryani,Biryani,,,,,,
+bread_pudding,Bread Pudding,100 g,156,5.6,USDA FoodData Central (Survey (FNDDS)) FDC ID 2705680,"Pudding, bread",CHECK
+breakfast_burrito,Breakfast Burrito,100 g,249,10.91,USDA FoodData Central (Survey (FNDDS)) FDC ID 2707343,Egg burrito,CHECK
+bruschetta,Bruschetta,100 g,171,4.29,USDA FoodData Central (Survey (FNDDS)) FDC ID 2707652,Bruschetta,CHECK
+caesar_salad,Caesar Salad,,,,,,
+cannoli,Cannoli,100 g,267,7.52,USDA FoodData Central (Survey (FNDDS)) FDC ID 2708052,"Pastry, Italian, with cheese",CHECK
+caprese_salad,Caprese Salad,,,,,,
+carrot_cake,Carrot Cake,100 g,374,2.49,USDA FoodData Central (Survey (FNDDS)) FDC ID 2707859,"Cake or cupcake, carrot",CHECK
+ceviche,Ceviche,100 g,63,10.53,USDA FoodData Central (Survey (FNDDS)) FDC ID 2706463,Ceviche,CHECK
+chai,Chai,,,,,,
+chapati,Chapati,,,,,,
+cheese_plate,Cheese Plate,,,,,,
+cheesecake,Cheesecake,100 g,394,5.72,USDA FoodData Central (Survey (FNDDS)) FDC ID 2707863,"Cheesecake, chocolate",CHECK
+chicken_curry,Chicken Curry,100 g,107,6.48,USDA FoodData Central (Survey (FNDDS)) FDC ID 2706437,Chicken curry,CHECK
+chicken_quesadilla,Chicken Quesadilla,100 g,287,14.45,USDA FoodData Central (Survey (FNDDS)) FDC ID 2708593,"Quesadilla, chicken",CHECK
+chicken_wings,Chicken Wings,100 g,247,22.6,USDA FoodData Central (Survey (FNDDS)) FDC ID 2706061,"Chicken wing, stewed",CHECK
+chocolate_cake,Chocolate Cake,1 slice about 95 g,352,5.0,USDA FoodData Central: Cake chocolate prepared from recipe without frosting,,
+chocolate_mousse,Chocolate Mousse,100 g,212,4.2,USDA FoodData Central (Survey (FNDDS)) FDC ID 2705698,Mousse,CHECK
+chole_bhature,Chole Bhature,,,,,,
+churros,Churros,100 g,419,6.05,USDA FoodData Central (Survey (FNDDS)) FDC ID 2708070,Churros,CHECK
+clam_chowder,Clam Chowder,100 g,35,2.48,USDA FoodData Central (Survey (FNDDS)) FDC ID 2707138,"Soup, Manhattan clam chowder",CHECK
+club_sandwich,Club Sandwich,100 g,220,15.98,USDA FoodData Central (Survey (FNDDS)) FDC ID 2706995,Club sandwich on wheat,CHECK
+crab_cakes,Crab Cakes,100 g,214,14.4,USDA FoodData Central (Survey (FNDDS)) FDC ID 2706549,"Crab, cake",CHECK
+creme_brulee,Creme Brulee,100 g,113,4.06,USDA FoodData Central (Survey (FNDDS)) FDC ID 2705684,Creme brulee,CHECK
+croque_madame,Croque Madame,,,,,,
+cup_cakes,Cup Cakes,,,,,,
+dabeli,Dabeli,,,,,,
+dal,Dal,,,,,,
+deviled_eggs,Deviled Eggs,100 g,198,11.52,USDA FoodData Central (Survey (FNDDS)) FDC ID 2707181,"Egg, deviled",CHECK
+dhokla,Dhokla,,,,,,
+donuts,Donuts,100 g,426,5.52,USDA FoodData Central (Survey (FNDDS)) FDC ID 2708069,Doughnut holes,CHECK
+dosa,Dosa,,,,,,
+dumplings,Dumplings,100 g,125,3.45,USDA FoodData Central (Survey (FNDDS)) FDC ID 2708344,"Dumpling, no meat",CHECK
+edamame,Edamame,100 g,140,11.54,USDA FoodData Central (Survey (FNDDS)) FDC ID 2707436,"Edamame, cooked",CHECK
+eggs_benedict,Eggs Benedict,100 g,288,13.81,USDA FoodData Central (Survey (FNDDS)) FDC ID 2707180,"Egg, Benedict",CHECK
+escargots,Escargots,100 g,158,19.99,USDA FoodData Central (Survey (FNDDS)) FDC ID 2706368,Escargot,CHECK
+falafel,Falafel,100 g,514,8.28,USDA FoodData Central (Survey (FNDDS)) FDC ID 2707408,Falafel,CHECK
+filet_mignon,Filet Mignon,100 g,196,30.46,USDA FoodData Central (Survey (FNDDS)) FDC ID 2705841,"Beef, steak, tenderloin",CHECK
+fish_and_chips,Fish And Chips,,,,,,
+foie_gras,Foie Gras,100 g,462,11.4,USDA FoodData Central (SR Legacy) FDC ID 171100,"Pate de foie gras, canned (goose liver pate), smoked",CHECK
+french_fries,French Fries,100 g,198,1.93,USDA FoodData Central (Survey (FNDDS)) FDC ID 2709458,"Potato, french fries, from fresh, fried",CHECK
+french_onion_soup,French Onion Soup,100 g,108,5.45,USDA FoodData Central (Survey (FNDDS)) FDC ID 2710108,"Soup, French onion",CHECK
+french_toast,French Toast,100 g,278,7.52,USDA FoodData Central (Survey (FNDDS)) FDC ID 2708338,French toast sticks,CHECK
+fried_calamari,Fried Calamari,100 g,234,13.76,USDA FoodData Central (Survey (FNDDS)) FDC ID 2706334,"Calamari, fried",CHECK
+fried_rice,Fried Rice,100 g,174,3.84,USDA FoodData Central (Survey (FNDDS)) FDC ID 2708951,"Rice, fried, meatless",CHECK
+frozen_yogurt,Frozen Yogurt,,,,,,
+garlic_bread,Garlic Bread,100 g,349,8.34,USDA FoodData Central (Survey (FNDDS)) FDC ID 2707626,"Garlic bread, NFS",CHECK
+gnocchi,Gnocchi,100 g,178,8.51,USDA FoodData Central (Survey (FNDDS)) FDC ID 2708721,"Gnocchi, cheese",CHECK
+greek_salad,Greek Salad,,,,,,
+grilled_cheese_sandwich,Grilled Cheese Sandwich,100 g,343,11.03,USDA FoodData Central (Survey (FNDDS)) FDC ID 2705801,"Grilled cheese sandwich, NFS",CHECK
+grilled_salmon,Grilled Salmon,100 g,259,25.92,USDA FoodData Central (Survey (FNDDS)) FDC ID 2706287,"Fish, salmon, grilled",CHECK
+guacamole,Guacamole,100 g,155,1.95,USDA FoodData Central (Survey (FNDDS)) FDC ID 2709307,"Guacamole, NFS",CHECK
+gyoza,Gyoza,,,,,,
+hamburger,Hamburger,100 g,263,13.3,USDA FoodData Central (Survey (FNDDS)) FDC ID 2706924,Hamburger (McDonalds),CHECK
+hot_and_sour_soup,Hot And Sour Soup,100 g,39,2.58,USDA FoodData Central (Survey (FNDDS)) FDC ID 2707136,"Soup, hot and sour",CHECK
+hot_dog,Hot Dog,,,,,,
+huevos_rancheros,Huevos Rancheros,100 g,121,6.68,USDA FoodData Central (Survey (FNDDS)) FDC ID 2707191,Huevos rancheros,CHECK
+hummus,Hummus,100 g,241,7.22,USDA FoodData Central (Survey (FNDDS)) FDC ID 2707403,"Hummus, flavored",CHECK
+ice_cream,Ice Cream,,,,,,
+idli,Idli,,,,,,
+jalebi,Jalebi,,,,,,
+kathi_rolls,Kathi Rolls,,,,,,
+kofta,Kofta,,,,,,
+kulfi,Kulfi,,,,,,
+lasagna,Lasagna,100 g,139,7.45,USDA FoodData Central (Survey (FNDDS)) FDC ID 2708750,Lasagna with meat,CHECK
+lobster_bisque,Lobster Bisque,100 g,75,2.28,USDA FoodData Central (Survey (FNDDS)) FDC ID 2707140,"Soup, bisque",CHECK
+lobster_roll_sandwich,Lobster Roll Sandwich,,,,,,
+macaroni_and_cheese,Macaroni And Cheese,100 g,223,8.68,USDA FoodData Central (Survey (FNDDS)) FDC ID 2708811,Macaroni or noodles with cheese,CHECK
+macarons,Macarons,,,,,,
+miso_soup,Miso Soup,100 g,24,2.21,USDA FoodData Central (Survey (FNDDS)) FDC ID 2707455,"Soup, miso or tofu",CHECK
+momos,Momos,,,,,,
+mussels,Mussels,100 g,109,15.06,USDA FoodData Central (Survey (FNDDS)) FDC ID 2706350,Mussels,CHECK
+naan,Naan,,,,,,
+nachos,Nachos,100 g,242,11.2,USDA FoodData Central (Survey (FNDDS)) FDC ID 2708580,"Nachos, chicken",CHECK
+omelette,Omelette,,,,,,
+onion_rings,Onion Rings,100 g,352,4.19,USDA FoodData Central (Survey (FNDDS)) FDC ID 2710055,Fried onion rings,CHECK
+oysters,Oysters,,,,,,
+pad_thai,Pad Thai,100 g,154,8.13,USDA FoodData Central (Survey (FNDDS)) FDC ID 2708806,Pad Thai with chicken,CHECK
+paella,Paella,100 g,143,8.03,USDA FoodData Central (Survey (FNDDS)) FDC ID 2706711,Paella with seafood,CHECK
+pakoda,Pakoda,,,,,,
+pancakes,Pancakes,,,,,,
+pani_puri,Pani Puri,,,,,,
+panna_cotta,Panna Cotta,,,,,,
+panner_butter_masala,Panner Butter Masala,,,,,,
+pav_bhaji,Pav Bhaji,,,,,,
+peking_duck,Peking Duck,100 g,154,5.32,USDA FoodData Central (Survey (FNDDS)) FDC ID 2706141,"Duck, Peking",CHECK
+pho,Pho,100 g,77,5.81,USDA FoodData Central (Survey (FNDDS)) FDC ID 2707124,"Soup, pho, with meat",CHECK
+pizza,Pizza,1 slice about 76 g,230,9.8,USDA FoodData Central: Fast Food Pizza Chain 14 inch cheese topping thin crust,,
+pork_chop,Pork Chop,100 g,190,18.37,USDA FoodData Central (Survey (FNDDS)) FDC ID 2705872,"Pork, chop, stuffed",CHECK
+poutine,Poutine,,,,,,
+prime_rib,Prime Rib,,,,,,
+pulled_pork_sandwich,Pulled Pork Sandwich,100 g,226,17.73,USDA FoodData Central (Survey (FNDDS)) FDC ID 2706977,Pork sandwich,CHECK
+ramen,Ramen,100 g,137,6.81,USDA FoodData Central (Survey (FNDDS)) FDC ID 2709154,Ramen bowl with beef,CHECK
+ravioli,Ravioli,100 g,173,7.39,USDA FoodData Central (Survey (FNDDS)) FDC ID 2708767,"Ravioli, cheese-filled, no sauce",CHECK
+red_velvet_cake,Red Velvet Cake,100 g,355,2.79,USDA FoodData Central (Survey (FNDDS)) FDC ID 2707884,"Cake or cupcake, red velvet",CHECK
+risotto,Risotto,100 g,166,5.16,USDA FoodData Central (Survey (FNDDS)) FDC ID 2709094,"Rice, white, with cheese and/or cream based sauce, fat added",CHECK
+samosa,Samosa,1 piece about 50 g,155,2.6,USDA FoodData Central: Samosa (310 kcal and 5.1 g protein per 100 g scaled to 50 g),,
+sashimi,Sashimi,100 g,188,20.44,USDA FoodData Central (Survey (FNDDS)) FDC ID 2706284,"Fish, salmon, raw",CHECK
+scallops,Scallops,100 g,217,11.08,USDA FoodData Central (Survey (FNDDS)) FDC ID 2706359,"Scallops, fried",CHECK
+seaweed_salad,Seaweed Salad,,,,,,
+shrimp_and_grits,Shrimp And Grits,,,,,,
+spaghetti_bolognese,Spaghetti Bolognese,,,,,,
+spaghetti_carbonara,Spaghetti Carbonara,,,,,,
+spring_rolls,Spring Rolls,,,,,,
+steak,Steak,100 g,145,11.88,USDA FoodData Central (Survey (FNDDS)) FDC ID 2706747,Pepper steak,CHECK
+strawberry_shortcake,Strawberry Shortcake,100 g,214,3.31,USDA FoodData Central (Survey (FNDDS)) FDC ID 2707896,"Cake, strawberry shortcake",CHECK
+sushi,Sushi,100 g,94,2.92,USDA FoodData Central (Survey (FNDDS)) FDC ID 2708959,"Sushi, NFS",CHECK
+tacos,Tacos,,,,,,
+takoyaki,Takoyaki,,,,,,
+tiramisu,Tiramisu,100 g,353,5.65,USDA FoodData Central (Survey (FNDDS)) FDC ID 2705702,Tiramisu,CHECK
+tuna_tartare,Tuna Tartare,,,,,,
+vadapav,Vadapav,,,,,,
+waffles,Waffles,100 g,437,9.07,USDA FoodData Central (Survey (FNDDS)) FDC ID 2708327,"Waffle, chocolate",CHECK

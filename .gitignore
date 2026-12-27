@@ -1,0 +1,25 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+.venv-1/
+venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+dist/
+
+# Editor
+.vscode/
+
+# Photos and generated files (not for GitHub)
+test_photos/
+excluded_photos/
+phone_photos/
+dishes_auto.csv
+ML/data/
