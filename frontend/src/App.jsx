@@ -94,7 +94,16 @@ function App() {
       setError(describe(err));
     }
   }
-
+async function deleteMeal(id) {
+  setError("");
+  try {
+    const response = await fetch(`${API}/meals/${id}`, { method: "DELETE" });
+    if (!response.ok) throw new Error(await readError(response));
+    loadToday();
+  } catch (err) {
+    setError(describe(err));
+  }
+}
   const lowConfidence = predictions.length > 0 && predictions[0].confidence < 0.8;
 
   return (
@@ -156,10 +165,11 @@ function App() {
       ) : (
         <ul>
           {today.meals.map((m) => (
-            <li key={m.id}>
-              {new Date(m.eaten_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}{" "}
-              {m.dish} x {m.servings}: {m.calories_kcal} kcal, {m.protein_g} g protein
-            </li>
+           <li key={m.id}>
+  {new Date(m.eaten_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}{" "}
+  {m.dish} x {m.servings}: {m.calories_kcal} kcal, {m.protein_g} g protein{" "}
+  <button onClick={() => deleteMeal(m.id)}>Delete</button>
+</li>
           ))}
         </ul>
       )}

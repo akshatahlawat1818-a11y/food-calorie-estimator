@@ -1,7 +1,8 @@
 import io
 import os
 from datetime import datetime, timedelta, timezone
-
+from bson import ObjectId
+from bson.errors import InvalidId
 import torch
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, HTTPException, UploadFile
@@ -139,3 +140,14 @@ def meals_today():
         "total_calories_kcal": round(total_calories, 1),
         "total_protein_g": round(total_protein, 1),
     }
+# ---------- Route 5: delete a meal ----------
+@app.delete("/meals/{meal_id}")
+def delete_meal(meal_id: str):
+    try:
+        oid = ObjectId(meal_id)
+    except InvalidId:
+        raise HTTPException(status_code=400, detail="Invalid meal id.")
+    result = meals.delete_one({"_id": oid})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Meal not found.")
+    return {"deleted": meal_id}
