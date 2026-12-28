@@ -151,3 +151,28 @@ def delete_meal(meal_id: str):
     if result.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Meal not found.")
     return {"deleted": meal_id}
+# ---------- Route 6: most logged dishes ----------
+@app.get("/meals/frequent")
+def frequent_meals():
+    pipeline = [
+        {"$group": {"_id": "$dish", "count": {"$sum": 1}}},   # count meals per dish
+        {"$sort": {"count": -1}},                              # most logged first
+        {"$limit": 10},
+    ]
+    results = []
+    for row in meals.aggregate(pipeline):
+        dish = dishes.find_one({"name": row["_id"]}, {"_id": 0})
+        if dish is None or dish["calories_kcal"] is None or dish["protein_g"] is None:
+            continue   # skip dishes that can't be logged
+        results.append(
+            {
+                "name": dish["name"],
+                "display_name": dish["display_name"],
+                "serving_description": dish["serving_description"],
+                "calories_kcal": dish["calories_kcal"],
+                "times_logged": row["count"],
+            }
+        )
+        if len(results) == 5:
+            break
+    return {"dishes": results}
