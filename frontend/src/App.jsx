@@ -10,7 +10,9 @@ function describe(err) {
 
 async function readError(response) {
   const body = await response.json().catch(() => ({}));
-  return typeof body.detail === "string" ? body.detail : "Server error " + response.status;
+  if (typeof body.detail === "string") return body.detail;
+  if (response.status === 422) return "That value isn't allowed. Check the numbers you entered.";
+  return "Server error " + response.status;
 }
 
 function readSaved(key) {
@@ -39,7 +41,11 @@ function App() {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [servings, setServings] = useState(1);
-  const [today, setToday] = useState({
+  const [query, setQuery] = useState("");
+const [searchResults, setSearchResults] = useState(null); // null means "not searched yet"
+const [editingId, setEditingId] = useState(null);
+const [editValue, setEditValue] = useState(""); 
+const [today, setToday] = useState({
     meals: [],
     total_calories_kcal: 0,
     total_protein_g: 0,
@@ -118,10 +124,10 @@ function App() {
   async function logMeal(dish) {
     setError("");
     setMessage("");
-    if (!(Number(servings) > 0)) {
-      setError("Servings must be more than 0.");
-      return;
-    }
+    if (!(Number(servings) > 0 && Number(servings) <= 20)) {
+  setError("Servings must be more than 0 and at most 20.");
+  return;
+}
     try {
       const response = await fetch(`${API}/meals`, {
         method: "POST",
@@ -137,7 +143,19 @@ function App() {
       setError(describe(err));
     }
   }
-
+async function searchDishes() {
+  const text = query.trim();
+  if (!text) return;
+  setError("");
+  try {
+    const response = await fetch(`${API}/search/dishes?q=${encodeURIComponent(text)}`);
+    if (!response.ok) throw new Error(await readError(response));
+    const data = await response.json();
+    setSearchResults(data.dishes);
+  } catch (err) {
+    setError(describe(err));
+  }
+}
   async function deleteMeal(id) {
     setError("");
     setMessage("");
@@ -150,35 +168,66 @@ function App() {
       setError(describe(err));
     }
   }
+function startEdit(meal) {
+  setEditingId(meal.id);
+  setEditValue(String(meal.servings));
+}
 
+async function saveEdit(id) {
+  const value = Number(editValue);
+  if (!(value > 0 && value <= 20)) {
+    setError("Servings must be more than 0 and at most 20.");
+    return;
+  }
+  setError("");
+  try {
+    const response = await fetch(`${API}/meals/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ servings: value }),
+    });
+    if (!response.ok) throw new Error(await readError(response));
+    setEditingId(null);
+    loadToday();
+    loadFrequent();
+  } catch (err) {
+    setError(describe(err));
+  }
+}
   const servingCount = Number(servings) > 0 ? Number(servings) : 1;
   const lowConfidence = predictions.length > 0 && predictions[0].confidence < 0.8;
-  const todayKcalPct = percentOf(today.total_calories_kcal, calorieGoal);
-  const todayProteinPct = percentOf(today.total_protein_g, proteinGoal);
+  const calorieGoalOk = Number(calorieGoal) >= 500 && Number(calorieGoal) <= 10000;
+const proteinGoalOk = Number(proteinGoal) >= 20 && Number(proteinGoal) <= 1000;
+const calorieGoalUsed = calorieGoalOk ? calorieGoal : "";
+const proteinGoalUsed = proteinGoalOk ? proteinGoal : "";
+const todayKcalPct = percentOf(today.total_calories_kcal, calorieGoalUsed);
+const todayProteinPct = percentOf(today.total_protein_g, proteinGoalUsed);
 
   return (
     <div>
       <h1>Food Calorie Estimator</h1>
 
       <div>
-        <strong>Your daily goals (optional, your own numbers)</strong>
-        <div>
-          Calories (kcal):{" "}
-          <input
-            type="number"
-            min="0"
-            value={calorieGoal}
-            onChange={(e) => setCalorieGoal(e.target.value)}
-          />{" "}
-          Protein (g):{" "}
-          <input
-            type="number"
-            min="0"
-            value={proteinGoal}
-            onChange={(e) => setProteinGoal(e.target.value)}
-          />
-        </div>
-      </div>
+  <strong>Your daily goals (optional, your own numbers)</strong>
+  <div>
+    Calories (kcal):{" "}
+    <input
+      type="number"
+      min="0"
+      value={calorieGoal}
+      onChange={(e) => setCalorieGoal(e.target.value)}
+    />{" "}
+    Protein (g):{" "}
+    <input
+      type="number"
+      min="0"
+      value={proteinGoal}
+      onChange={(e) => setProteinGoal(e.target.value)}
+    />
+  </div>
+  {calorieGoal !== "" && !calorieGoalOk && <div>Calorie goal must be between 1 and 10000.</div>}
+  {proteinGoal !== "" && !proteinGoalOk && <div>Protein goal must be between 1 and 1000.</div>}
+</div>
 
       <div>
         <label>
@@ -211,8 +260,31 @@ function App() {
           </div>
         </div>
       )}
-
+<div>
+  <strong>Or search by name</strong>
+  <div>
+    <input
+      type="text"
+      placeholder="e.g. lasagna"
+      value={query}
+      onChange={(e) => setQuery(e.target.value)}
+      onKeyDown={(e) => e.key === "Enter" && searchDishes()}
+    />{" "}
+    <button onClick={searchDishes}>Search</button>
+  </div>
+  {searchResults !== null && searchResults.length === 0 && (
+    <p>No dish with nutrition data matches that name.</p>
+  )}
+  {searchResults?.map((d) => (
+    <div key={d.name}>
+      {d.display_name}: {d.calories_kcal} kcal, {d.protein_g} g protein for{" "}
+      {d.serving_description}{" "}
+      <button onClick={() => logMeal(d.name)}>Log</button>
+    </div>
+  ))}
+</div>
       <h2>Or analyse a photo</h2>
+      
       <input type="file" accept="image/*" onChange={handleChange} />
       {preview && <img src={preview} alt="Your meal" width="300" />}
       <div>
@@ -274,10 +346,26 @@ function App() {
         <ul>
           {today.meals.map((m) => (
             <li key={m.id}>
-              {new Date(m.eaten_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}{" "}
-              {m.dish} x {m.servings}: {m.calories_kcal} kcal, {m.protein_g} g protein{" "}
-              <button onClick={() => deleteMeal(m.id)}>Delete</button>
-            </li>
+  {new Date(m.eaten_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}{" "}
+  {m.dish} x{" "}
+  {editingId === m.id ? (
+    <>
+      <input
+        type="number" min="0.5" max="20" step="0.5"
+        value={editValue}
+        onChange={(e) => setEditValue(e.target.value)}
+      />{" "}
+      <button onClick={() => saveEdit(m.id)}>Save</button>{" "}
+      <button onClick={() => setEditingId(null)}>Cancel</button>
+    </>
+  ) : (
+    <>
+      {m.servings}: {m.calories_kcal} kcal, {m.protein_g} g protein{" "}
+      <button onClick={() => startEdit(m)}>Edit</button>{" "}
+      <button onClick={() => deleteMeal(m.id)}>Delete</button>
+    </>
+  )}
+</li>
           ))}
         </ul>
       )}

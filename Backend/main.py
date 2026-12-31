@@ -1,5 +1,7 @@
 import io
 import os
+import re
+from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 from datetime import datetime, timedelta, timezone
 from bson import ObjectId
 from bson.errors import InvalidId
@@ -176,3 +178,43 @@ def frequent_meals():
         if len(results) == 5:
             break
     return {"dishes": results}
+# ---------- Route 7: search dishes by name ----------
+@app.get("/search/dishes")
+def search_dishes(q: str = Query(..., min_length=1, max_length=50)):
+    pattern = re.escape(q.strip())   # treat the text literally, so symbols can't break the search
+    cursor = dishes.find(
+        {
+            "display_name": {"$regex": pattern, "$options": "i"},   # contains the text, ignoring case
+            "calories_kcal": {"$ne": None},                         # only dishes that can be logged
+            "protein_g": {"$ne": None},
+        },
+        {"_id": 0},
+    ).limit(8)
+    return {"dishes": list(cursor)}
+# ---------- Route 8: change the servings of a logged meal ----------
+class MealUpdate(BaseModel):
+    servings: float = Field(gt=0, le=20)   # same limits as when logging
+
+
+@app.patch("/meals/{meal_id}")
+def update_meal(meal_id: str, update: MealUpdate):
+    try:
+        oid = ObjectId(meal_id)
+    except InvalidId:
+        raise HTTPException(status_code=400, detail="Invalid meal id.")
+    meal = meals.find_one({"_id": oid})
+    if meal is None:
+        raise HTTPException(status_code=404, detail="Meal not found.")
+
+    # Rescale from this meal's own saved values, so editing never changes
+    # history if the nutrition table is corrected later
+    kcal_per_serving = meal["calories_kcal"] / meal["servings"]
+    protein_per_serving = meal["protein_g"] / meal["servings"]
+    new_kcal = round(kcal_per_serving * update.servings, 1)
+    new_protein = round(protein_per_serving * update.servings, 1)
+
+    meals.update_one(
+        {"_id": oid},
+        {"$set": {"servings": update.servings, "calories_kcal": new_kcal, "protein_g": new_protein}},
+    )
+    return {"id": meal_id, "servings": update.servings, "calories_kcal": new_kcal, "protein_g": new_protein}
