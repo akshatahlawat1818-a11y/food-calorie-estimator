@@ -302,35 +302,55 @@ function App() {
     byType[key] = (byType[key] ?? 0) + m.calories_kcal;
   }
 
-  return (
-    <div>
-      <h1>Food Calorie Estimator</h1>
+      return (
+    <div className="app">
+      <header>
+        <h1>Food Calorie Estimator</h1>
+        <p className="muted">
+          Upload a meal photo to get estimated calories and protein. All values are estimates,
+          not medical advice.
+        </p>
+      </header>
 
-      <div>
-        <strong>Your daily goals (optional, your own numbers)</strong>
-        <div>
-          Calories (kcal):{" "}
-          <input
-            type="number"
-            min="0"
-            value={calorieGoal}
-            onChange={(e) => setCalorieGoal(e.target.value)}
-          />{" "}
-          Protein (g):{" "}
-          <input
-            type="number"
-            min="0"
-            value={proteinGoal}
-            onChange={(e) => setProteinGoal(e.target.value)}
-          />
+      {error && <p className="banner error">{error}</p>}
+      {message && <p className="banner success">{message}</p>}
+
+      <section className="card">
+        <h2>
+          Your daily goals <span className="muted">(optional, your own numbers)</span>
+        </h2>
+        <div className="row">
+          <label>
+            Calories (kcal)
+            <input
+              type="number"
+              min="0"
+              value={calorieGoal}
+              onChange={(e) => setCalorieGoal(e.target.value)}
+            />
+          </label>
+          <label>
+            Protein (g)
+            <input
+              type="number"
+              min="0"
+              value={proteinGoal}
+              onChange={(e) => setProteinGoal(e.target.value)}
+            />
+          </label>
         </div>
-        {calorieGoal !== "" && !calorieGoalOk && <div>Calorie goal must be between 1 and 10000.</div>}
-        {proteinGoal !== "" && !proteinGoalOk && <div>Protein goal must be between 1 and 1000.</div>}
-      </div>
+        {calorieGoal !== "" && !calorieGoalOk && (
+          <p className="muted">Calorie goal must be between 1 and 10000.</p>
+        )}
+        {proteinGoal !== "" && !proteinGoalOk && (
+          <p className="muted">Protein goal must be between 1 and 1000.</p>
+        )}
+      </section>
 
-      <div>
+      <section className="card">
+        <h2>Log a meal</h2>
         <label>
-          Servings:{" "}
+          Servings
           <input
             type="number"
             min="0.5"
@@ -338,204 +358,238 @@ function App() {
             step="0.5"
             value={servings}
             onChange={(e) => setServings(e.target.value)}
+            style={{ width: 100 }}
           />
         </label>
-      </div>
 
-      {frequent.length > 0 && (
-        <div>
-          <strong>Quick log (your most logged dishes)</strong>
-          <div>
-            {frequent.map((d) => (
-              <button
-                key={d.name}
-                style={{ margin: "4px" }}
-                title={`${d.calories_kcal} kcal per ${d.serving_description}`}
-                onClick={() => logMeal(d.name)}
-              >
-                {d.display_name}
-              </button>
-            ))}
+        {frequent.length > 0 && (
+          <div className="block">
+            <h3>Quick log (your most logged dishes)</h3>
+            <div className="chips">
+              {frequent.map((d) => (
+                <button
+                  key={d.name}
+                  className="chip"
+                  title={`${d.calories_kcal} kcal per ${d.serving_description}`}
+                  onClick={() => logMeal(d.name)}
+                >
+                  {d.display_name}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
-      )}
-
-      <div>
-        <strong>Or search by name</strong>
-        <div>
-          <input
-            type="text"
-            placeholder="e.g. lasagna"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && searchDishes()}
-          />{" "}
-          <button onClick={searchDishes}>Search</button>
-        </div>
-        {searchResults !== null && searchResults.length === 0 && (
-          <p>No dish with nutrition data matches that name.</p>
         )}
-        {searchResults?.map((d) => (
-          <div key={d.name}>
-            {d.display_name}: {d.calories_kcal} kcal, {d.protein_g} g protein for{" "}
-            {d.serving_description}
-            <QualityBadge nutrition={d} />{" "}
-            <button onClick={() => logMeal(d.name)}>Log</button>
+
+        <div className="block">
+          <h3>Search by name</h3>
+          <div className="row">
+            <input
+              type="text"
+              placeholder="e.g. lasagna"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && searchDishes()}
+            />
+            <button onClick={searchDishes}>Search</button>
           </div>
-        ))}
-      </div>
-
-      <h2>Or analyse a photo</h2>
-      <input type="file" accept="image/*" onChange={handleChange} />
-      {preview && <img src={preview} alt="Your meal" width="300" />}
-      <div>
-        <button onClick={analyse} disabled={!photo || loading}>
-          {loading ? "Analysing..." : "Analyse"}
-        </button>
-      </div>
-
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      {message && <p style={{ color: "green" }}>{message}</p>}
-      {lowConfidence && <p>Not sure. Please check the list below for the right dish.</p>}
-
-      <ul>
-        {predictions.map((p) => {
-          const hasNutrition = p.nutrition?.calories_kcal != null;
-          const kcalPct = hasNutrition
-            ? percentOf(p.nutrition.calories_kcal * servingCount, calorieGoalUsed)
-            : null;
-          const proteinPct = hasNutrition
-            ? percentOf((p.nutrition.protein_g ?? 0) * servingCount, proteinGoalUsed)
-            : null;
-          const ratio = hasNutrition ? proteinPer100kcal(p.nutrition) : null;
-          return (
-            <li key={p.dish}>
-              <strong>{p.dish.replaceAll("_", " ")}</strong>: {Math.round(p.confidence * 100)}% sure
-              {hasNutrition ? (
-                <div>
-                  {p.nutrition.calories_kcal} kcal, {p.nutrition.protein_g} g protein for{" "}
-                  {p.nutrition.serving_description} (estimate)
-                  <QualityBadge nutrition={p.nutrition} />
-                  {ratio != null && <div>About {ratio} g protein per 100 kcal</div>}
-                  {kcalPct != null && (
-                    <div>
-                      {servingCount} serving(s): about {kcalPct}% of your daily calorie goal{" "}
-                      <progress max="100" value={Math.min(kcalPct, 100)} />
-                    </div>
-                  )}
-                  {proteinPct != null && (
-                    <div>
-                      {servingCount} serving(s): about {proteinPct}% of your daily protein goal{" "}
-                      <progress max="100" value={Math.min(proteinPct, 100)} />
-                    </div>
-                  )}
-                  <div>
-                    <button onClick={() => logMeal(p.dish)}>This is it, log meal</button>
-                  </div>
-                </div>
-              ) : (
-                <div>Nutrition not available yet</div>
-              )}
-            </li>
-          );
-        })}
-      </ul>
-      {predictions.length > 0 && <p>None of these look right? Use "Search by name" above.</p>}
-
-      <h2>{isToday ? "Today" : selectedDate}</h2>
-      <div>
-        <button onClick={() => setSelectedDate(shiftDate(selectedDate, -1))}>Previous day</button>{" "}
-        <input
-          type="date"
-          value={selectedDate}
-          max={todayStr}
-          onChange={(e) => e.target.value && setSelectedDate(e.target.value)}
-        />{" "}
-        <button disabled={isToday} onClick={() => setSelectedDate(shiftDate(selectedDate, 1))}>
-          Next day
-        </button>
-      </div>
-      {!isToday && <p>You are viewing a past day. New meals are logged for today.</p>}
-
-      {day.meals.length === 0 ? (
-        <p>No meals logged.</p>
-      ) : (
-        <ul>
-          {day.meals.map((m) => (
-            <li key={m.id}>
-              {new Date(m.eaten_at).toLocaleTimeString([], {
-                hour: "2-digit",
-                minute: "2-digit",
-                timeZone: "Asia/Kolkata",
-              })}{" "}
-              {m.dish} x{" "}
-              {editingId === m.id ? (
-                <>
-                  <input
-                    type="number"
-                    min="0.5"
-                    max="20"
-                    step="0.5"
-                    value={editValue}
-                    onChange={(e) => setEditValue(e.target.value)}
-                  />{" "}
-                  <button onClick={() => saveEdit(m.id)}>Save</button>{" "}
-                  <button onClick={() => setEditingId(null)}>Cancel</button>
-                </>
-              ) : (
-                <>
-                  {m.servings}: {m.calories_kcal} kcal, {m.protein_g} g protein{" "}
-                  <select
-                    value={m.meal_type ?? ""}
-                    onChange={(e) => changeMealType(m.id, e.target.value)}
-                  >
-                    <option value="" disabled>
-                      type
-                    </option>
-                    {MEAL_TYPES.map((t) => (
-                      <option key={t} value={t}>
-                        {t}
-                      </option>
-                    ))}
-                  </select>{" "}
-                  <button onClick={() => startEdit(m)}>Edit</button>{" "}
-                  <button onClick={() => deleteMeal(m.id)}>Delete</button>
-                </>
-              )}
-            </li>
+          {searchResults !== null && searchResults.length === 0 && (
+            <p className="muted">No dish with nutrition data matches that name.</p>
+          )}
+          {searchResults?.map((d) => (
+            <div key={d.name} className="meal">
+              <span>
+                {d.display_name}: {d.calories_kcal} kcal, {d.protein_g} g protein for{" "}
+                {d.serving_description}
+                <QualityBadge nutrition={d} />
+              </span>
+              <button className="small" onClick={() => logMeal(d.name)}>
+                Log
+              </button>
+            </div>
           ))}
-        </ul>
+        </div>
+
+        <div className="block">
+          <h3>Analyse a photo</h3>
+          <input type="file" accept="image/*" onChange={handleChange} />
+          {preview && <img className="preview" src={preview} alt="Your meal" />}
+          <div>
+            <button className="primary" onClick={analyse} disabled={!photo || loading}>
+              {loading ? "Analysing..." : "Analyse"}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {predictions.length > 0 && (
+        <section className="card">
+          <h2>Results</h2>
+          {lowConfidence && (
+            <p className="notice">Not sure. Please check the list below for the right dish.</p>
+          )}
+          <ul className="plain">
+            {predictions.map((p) => {
+              const hasNutrition = p.nutrition?.calories_kcal != null;
+              const kcalPct = hasNutrition
+                ? percentOf(p.nutrition.calories_kcal * servingCount, calorieGoalUsed)
+                : null;
+              const proteinPct = hasNutrition
+                ? percentOf((p.nutrition.protein_g ?? 0) * servingCount, proteinGoalUsed)
+                : null;
+              const ratio = hasNutrition ? proteinPer100kcal(p.nutrition) : null;
+              return (
+                <li key={p.dish}>
+                  <strong>{p.dish.replaceAll("_", " ")}</strong>: {Math.round(p.confidence * 100)}% sure
+                  {hasNutrition ? (
+                    <div>
+                      {p.nutrition.calories_kcal} kcal, {p.nutrition.protein_g} g protein for{" "}
+                      {p.nutrition.serving_description} (estimate)
+                      <QualityBadge nutrition={p.nutrition} />
+                      {ratio != null && <div className="muted">About {ratio} g protein per 100 kcal</div>}
+                      {kcalPct != null && (
+                        <div className="muted">
+                          {servingCount} serving(s): about {kcalPct}% of your daily calorie goal{" "}
+                          <progress max="100" value={Math.min(kcalPct, 100)} />
+                        </div>
+                      )}
+                      {proteinPct != null && (
+                        <div className="muted">
+                          {servingCount} serving(s): about {proteinPct}% of your daily protein goal{" "}
+                          <progress max="100" value={Math.min(proteinPct, 100)} />
+                        </div>
+                      )}
+                      <div style={{ marginTop: 8 }}>
+                        <button className="small primary" onClick={() => logMeal(p.dish)}>
+                          This is it, log meal
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="muted">Nutrition not available yet</div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          <p className="muted">None of these look right? Use "Search by name" above.</p>
+        </section>
       )}
-      <p>
-        <strong>
+
+      <section className="card">
+        <h2>{isToday ? "Today" : selectedDate}</h2>
+        <div className="nav">
+          <button onClick={() => setSelectedDate(shiftDate(selectedDate, -1))}>Previous day</button>
+          <input
+            type="date"
+            value={selectedDate}
+            max={todayStr}
+            onChange={(e) => e.target.value && setSelectedDate(e.target.value)}
+          />
+          <button disabled={isToday} onClick={() => setSelectedDate(shiftDate(selectedDate, 1))}>
+            Next day
+          </button>
+        </div>
+        {!isToday && (
+          <p className="muted">You are viewing a past day. New meals are logged for today.</p>
+        )}
+
+        {day.meals.length === 0 ? (
+          <p className="muted">No meals logged.</p>
+        ) : (
+          <ul className="plain">
+            {day.meals.map((m) => (
+              <li key={m.id} className="meal">
+                <span>
+                  {new Date(m.eaten_at).toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    timeZone: "Asia/Kolkata",
+                  })}{" "}
+                  {m.dish} x{" "}
+                  {editingId === m.id ? (
+                    <input
+                      type="number"
+                      min="0.5"
+                      max="20"
+                      step="0.5"
+                      value={editValue}
+                      onChange={(e) => setEditValue(e.target.value)}
+                      style={{ width: 80 }}
+                    />
+                  ) : (
+                    <>
+                      {m.servings}: {m.calories_kcal} kcal, {m.protein_g} g protein
+                    </>
+                  )}
+                </span>
+                <span className="nav">
+                  {editingId === m.id ? (
+                    <>
+                      <button className="small" onClick={() => saveEdit(m.id)}>
+                        Save
+                      </button>
+                      <button className="small" onClick={() => setEditingId(null)}>
+                        Cancel
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <select
+                        value={m.meal_type ?? ""}
+                        onChange={(e) => changeMealType(m.id, e.target.value)}
+                      >
+                        <option value="" disabled>
+                          type
+                        </option>
+                        {MEAL_TYPES.map((t) => (
+                          <option key={t} value={t}>
+                            {t}
+                          </option>
+                        ))}
+                      </select>
+                      <button className="small" onClick={() => startEdit(m)}>
+                        Edit
+                      </button>
+                      <button className="small" onClick={() => deleteMeal(m.id)}>
+                        Delete
+                      </button>
+                    </>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <p className="totals">
           Total: {day.total_calories_kcal} kcal, {day.total_protein_g} g protein
-        </strong>
-      </p>
-      {day.meals.length > 0 && (
-        <p>
-          By meal type:{" "}
-          {Object.entries(byType)
-            .map(([t, k]) => `${t} ${Math.round(k)} kcal`)
-            .join(" | ")}
         </p>
-      )}
-      {dayKcalPct != null && (
-        <p>
-          Calories: {dayKcalPct}% of your goal{" "}
-          <progress max="100" value={Math.min(dayKcalPct, 100)} />
-        </p>
-      )}
-      {dayProteinPct != null && (
-        <p>
-          Protein: {dayProteinPct}% of your goal{" "}
-          <progress max="100" value={Math.min(dayProteinPct, 100)} />
-        </p>
-      )}
+        {day.meals.length > 0 && (
+          <p className="muted">
+            By meal type:{" "}
+            {Object.entries(byType)
+              .map(([t, k]) => `${t} ${Math.round(k)} kcal`)
+              .join(" | ")}
+          </p>
+        )}
+        {dayKcalPct != null && (
+          <p>
+            Calories: {dayKcalPct}% of your goal{" "}
+            <progress max="100" value={Math.min(dayKcalPct, 100)} />
+          </p>
+        )}
+        {dayProteinPct != null && (
+          <p>
+            Protein: {dayProteinPct}% of your goal{" "}
+            <progress max="100" value={Math.min(dayProteinPct, 100)} />
+          </p>
+        )}
+      </section>
 
       {range.length > 0 && (
-        <div>
+        <section className="card">
           <h2>Last 7 days (ending {selectedDate})</h2>
-          <p>Estimates only. The dashed line is your own goal, if you set one.</p>
+          <p className="muted">Estimates only. The dashed line is your own goal, if you set one.</p>
           <TrendChart
             title="Calories"
             data={range}
@@ -550,7 +604,7 @@ function App() {
             goal={Number(proteinGoalUsed) || 0}
             unit="g"
           />
-        </div>
+        </section>
       )}
     </div>
   );
